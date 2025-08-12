@@ -12,10 +12,18 @@ import org.springframework.security.web.SecurityFilterChain;
 
 import java.security.interfaces.RSAPublicKey;
 
+/**
+ * Configures Spring Security as an OAuth2 Resource Server using JWTs.
+ * For local development, set DISABLE_AUTH=true to bypass authentication.
+ * When enabled, the JWT public key is sourced from JWT_JWK_SET_URI or JWT_PUBLIC_KEY (PEM).
+ */
 @Configuration
 @EnableMethodSecurity
 public class SecurityConfig {
 
+    /**
+     * Builds the stateless security filter chain. Exposes actuator without auth.
+     */
     @Bean
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
@@ -35,6 +43,9 @@ public class SecurityConfig {
         return http.build();
     }
 
+    /**
+     * Configures the JWT decoder from a JWK set URI or an RSA public key PEM.
+     */
     @Bean
     public JwtDecoder jwtDecoder(
             @Value("${DISABLE_AUTH:false}") boolean disableAuth,

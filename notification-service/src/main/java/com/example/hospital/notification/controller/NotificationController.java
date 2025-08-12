@@ -13,6 +13,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Map;
 
+/**
+ * Receives notification requests and attempts to send an email via configured SMTP.
+ */
 @RestController
 @RequestMapping("/api/v1/notify")
 public class NotificationController {
@@ -30,6 +33,9 @@ public class NotificationController {
         this.mailSender = mailSender;
     }
 
+    /**
+     * Sends an email notification. In dev, Mailhog UI will show captured emails.
+     */
     @PostMapping
     public ResponseEntity<Void> notifyStatus(@RequestBody Map<String, Object> body) {
         String patientId = String.valueOf(body.getOrDefault("patientId", "unknown"));

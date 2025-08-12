@@ -6,6 +6,10 @@ import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 
+/**
+ * Canonical DTO representing incoming healthcare data used across services.
+ * Minimal fields to generate Patient and Observation resources.
+ */
 @Data
 public class HealthcareDataDto {
     private String patientId;

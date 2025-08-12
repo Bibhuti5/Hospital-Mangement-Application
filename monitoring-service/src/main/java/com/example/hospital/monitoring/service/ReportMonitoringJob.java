@@ -21,6 +21,10 @@ import java.time.Instant;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Periodically queries the FHIR server for recent Observations, saves statuses in MongoDB,
+ * and triggers notifications when status changes are detected.
+ */
 @Component
 public class ReportMonitoringJob {
 
@@ -43,6 +47,9 @@ public class ReportMonitoringJob {
         this.restTemplate = new RestTemplate();
     }
 
+    /**
+     * Poll task scheduled at a fixed delay.
+     */
     @Scheduled(fixedDelayString = "${MONITOR_INTERVAL_MS:15000}")
     public void poll() {
         try {
@@ -76,6 +83,9 @@ public class ReportMonitoringJob {
         }
     }
 
+    /**
+     * Invokes the Notification Service with the updated status.
+     */
     private void triggerNotification(String patientId, String observationId, String status) {
         try {
             HttpHeaders headers = new HttpHeaders();

@@ -9,10 +9,16 @@ import org.springframework.retry.support.RetryTemplate;
 
 import java.util.Map;
 
+/**
+ * Global Spring Retry configuration with exponential backoff.
+ */
 @Configuration
 @EnableRetry
 public class RetryConfig {
 
+    /**
+     * Provides a RetryTemplate with 5 attempts and 0.5s->5s backoff.
+     */
     @Bean
     public RetryTemplate retryTemplate() {
         RetryTemplate retryTemplate = new RetryTemplate();

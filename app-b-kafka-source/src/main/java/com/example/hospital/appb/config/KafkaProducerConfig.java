@@ -12,6 +12,9 @@ import org.springframework.kafka.core.ProducerFactory;
 import java.util.HashMap;
 import java.util.Map;
 
+/**
+ * Kafka producer configuration for JSON string messages.
+ */
 @Configuration
 public class KafkaProducerConfig {
 

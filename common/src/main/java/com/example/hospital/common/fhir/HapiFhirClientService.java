@@ -11,6 +11,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.retry.annotation.Retryable;
 import org.springframework.stereotype.Service;
 
+/**
+ * HAPI FHIR-based implementation of FhirClientService.
+ */
 @Service
 public class HapiFhirClientService implements FhirClientService {
 
@@ -23,6 +26,9 @@ public class HapiFhirClientService implements FhirClientService {
         this.client = fhirContext.newRestfulGenericClient(fhirBaseUrl);
     }
 
+    /**
+     * Performs create or update with retry.
+     */
     @Override
     @Retryable
     public String createOrUpdate(Resource resource) {

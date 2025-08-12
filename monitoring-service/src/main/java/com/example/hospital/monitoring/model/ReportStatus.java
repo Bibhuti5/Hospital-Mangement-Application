@@ -7,6 +7,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.Map;
 
+/**
+ * MongoDB document capturing the latest status of a report/observation per patient.
+ */
 @Data
 @Document("report_status")
 public class ReportStatus {

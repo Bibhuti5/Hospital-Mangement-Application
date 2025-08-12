@@ -5,6 +5,9 @@ import org.springframework.data.mongodb.repository.MongoRepository;
 
 import java.util.List;
 
+/**
+ * Mongo repository for report statuses.
+ */
 public interface ReportStatusRepository extends MongoRepository<ReportStatus, String> {
     List<ReportStatus> findByPatientId(String patientId);
 }

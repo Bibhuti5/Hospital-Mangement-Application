@@ -11,6 +11,9 @@ import org.slf4j.LoggerFactory;
 import org.springframework.kafka.annotation.KafkaListener;
 import org.springframework.stereotype.Component;
 
+/**
+ * Consumes JSON DTOs from Kafka, maps to FHIR resources, and forwards to FHIR server.
+ */
 @Component
 public class HealthcareListener {
 
@@ -23,6 +26,9 @@ public class HealthcareListener {
         this.fhirClientService = fhirClientService;
     }
 
+    /**
+     * Kafka listener entrypoint.
+     */
     @KafkaListener(topics = "${KAFKA_TOPIC:healthcare.data}", groupId = "${KAFKA_GROUP_ID:healthcare-consumer}")
     public void onMessage(String message) throws Exception {
         HealthcareDataDto dto = objectMapper.readValue(message, HealthcareDataDto.class);

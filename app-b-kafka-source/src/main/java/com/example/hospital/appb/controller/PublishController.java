@@ -8,6 +8,9 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * REST endpoint to publish a DTO as a JSON message to Kafka.
+ */
 @RestController
 @RequestMapping("/api/v1/publish")
 public class PublishController {
@@ -23,6 +26,9 @@ public class PublishController {
         this.objectMapper = objectMapper;
     }
 
+    /**
+     * Publishes the DTO as JSON to the configured Kafka topic.
+     */
     @PostMapping
     public ResponseEntity<String> publish(@RequestBody HealthcareDataDto dto) throws JsonProcessingException {
         String payload = objectMapper.writeValueAsString(dto);

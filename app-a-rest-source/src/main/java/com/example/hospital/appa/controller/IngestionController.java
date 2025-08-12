@@ -9,6 +9,9 @@ import org.hl7.fhir.r4.model.Patient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/**
+ * Ingestion endpoint that accepts healthcare data and creates FHIR Patient + Observation.
+ */
 @RestController
 @RequestMapping("/api/v1/ingest")
 public class IngestionController {
@@ -19,6 +22,9 @@ public class IngestionController {
         this.fhirClientService = fhirClientService;
     }
 
+    /**
+     * Accepts the DTO and forwards to the FHIR server. Returns assigned resource ids.
+     */
     @PostMapping
     public ResponseEntity<String> ingest(@Valid @RequestBody HealthcareDataDto dto) {
         Patient patient = FhirResourceMapper.toPatient(dto);

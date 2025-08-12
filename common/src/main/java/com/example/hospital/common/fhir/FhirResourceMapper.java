@@ -11,10 +11,16 @@ import com.example.hospital.common.dto.HealthcareDataDto;
 import java.time.ZoneOffset;
 import java.util.UUID;
 
+/**
+ * Maps the platform DTOs to FHIR R4 resources.
+ */
 public class FhirResourceMapper {
 
     private static final FhirContext fhirContext = FhirContext.forR4();
 
+    /**
+     * Creates or updates a FHIR Patient based on the DTO.
+     */
     public static Patient toPatient(HealthcareDataDto dto) {
         Patient patient = new Patient();
         if (dto.getPatientId() != null) {
@@ -27,6 +33,9 @@ public class FhirResourceMapper {
         return patient;
     }
 
+    /**
+     * Builds a FHIR Observation with valueQuantity and effectiveDateTime.
+     */
     public static Observation toObservation(HealthcareDataDto dto, Patient patient) {
         Observation observation = new Observation();
         observation.setStatus(Observation.ObservationStatus.FINAL);
@@ -47,6 +56,9 @@ public class FhirResourceMapper {
         return observation;
     }
 
+    /**
+     * Encodes a FHIR resource as JSON string.
+     */
     public static String encodeResource(org.hl7.fhir.r4.model.Resource resource) {
         return fhirContext.newJsonParser().encodeResourceToString(resource);
     }

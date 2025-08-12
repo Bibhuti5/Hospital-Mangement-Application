@@ -4,6 +4,34 @@ This repository contains a modular Hospital Management Application built with Sp
 
 ## Architecture
 
+```mermaid
+flowchart LR
+  subgraph Sources
+    A[App A\nREST Source] -->|FHIR R4 REST| FHIR[FHIR Server\n(HAPI JPA)]
+    B[App B\nKafka Source] -->|JSON| K[(Kafka)]
+  end
+
+  K --> C[Kafka Consumer\nFHIR Transformer]
+  C -->|FHIR R4 REST| FHIR
+
+  FHIR <-->|Poll/Query\nR4| M[Monitoring Service]
+  M -->|Status + Metadata| DB[(MongoDB)]
+  M -->|Notify| N[Notification Service\nSMTP/SendGrid]
+
+  DB --> R[App C\nMongoDB Reader]
+
+  subgraph Observability
+    P[Prometheus] --> G[Grafana]
+  end
+
+  A -->|/actuator/prometheus| P
+  B -->|/actuator/prometheus| P
+  C -->|/actuator/prometheus| P
+  M -->|/actuator/prometheus| P
+  N -->|/actuator/prometheus| P
+  R -->|/actuator/prometheus| P
+```
+
 Services:
 - App A (REST API Source): Accepts healthcare data and forwards to FHIR (R4) via REST/HAPI client.
 - App B (Kafka Source): Publishes healthcare data to Kafka in JSON.
@@ -74,6 +102,8 @@ curl -H "Authorization: Bearer $(cat scripts/token.jwt)" http://localhost:8086/a
 Each service is an OAuth2 Resource Server (JWT). For development, tokens are signed using the included RSA key pair in `secrets/`. Configure via environment variables:
 - `JWT_PUBLIC_KEY` (PEM contents) or `JWT_JWK_SET_URI`
 - `JWT_ISSUER`, `JWT_AUDIENCE`
+
+To disable auth in local compose, set `DISABLE_AUTH=true` (already set in `docker-compose.yml`).
 
 ## Configuration
 

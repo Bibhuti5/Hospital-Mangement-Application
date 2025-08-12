@@ -7,6 +7,9 @@ import org.springframework.data.mongodb.core.mapping.Document;
 import java.time.Instant;
 import java.util.Map;
 
+/**
+ * MongoDB document for report status (shared logical schema with monitoring service).
+ */
 @Data
 @Document("report_status")
 public class ReportStatus {

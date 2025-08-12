@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
 
+/**
+ * Exposes report statuses for dashboards and analytics.
+ */
 @RestController
 @RequestMapping("/api/v1/reports")
 public class ReportController {
@@ -18,6 +21,9 @@ public class ReportController {
         this.repository = repository;
     }
 
+    /**
+     * Lists all report statuses (for demo purposes).
+     */
     @GetMapping
     public List<ReportStatus> list() {
         return repository.findAll();
