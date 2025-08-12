@@ -1,0 +1,18 @@
+server:
+  port: 8083
+spring:
+  application:
+    name: kafka-consumer-service
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+KAFKA_BOOTSTRAP_SERVERS: ${KAFKA_BOOTSTRAP_SERVERS:kafka:9092}
+KAFKA_TOPIC: ${KAFKA_TOPIC:healthcare.data}
+KAFKA_GROUP_ID: ${KAFKA_GROUP_ID:healthcare-consumer}
+
+FHIR_BASE_URL: ${FHIR_BASE_URL:http://fhir:8080/fhir}
+JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:}
+JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:}
