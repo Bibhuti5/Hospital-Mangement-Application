@@ -1,0 +1,16 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: app-c-mongo-reader
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://mongo:27017/hospital}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:}
+JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:}

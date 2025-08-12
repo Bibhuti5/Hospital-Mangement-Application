@@ -1,0 +1,22 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: app-a-rest-source
+  jackson:
+    serialization:
+      WRITE_DATES_AS_TIMESTAMPS: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+logging:
+  level:
+    root: INFO
+
+FHIR_BASE_URL: ${FHIR_BASE_URL:http://fhir:8080/fhir}
+JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:}
+JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:}

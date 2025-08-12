@@ -1,0 +1,20 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: monitoring-service
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://mongo:27017/hospital}
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+FHIR_BASE_URL: ${FHIR_BASE_URL:http://fhir:8080/fhir}
+MONITOR_INTERVAL_MS: ${MONITOR_INTERVAL_MS:15000}
+NOTIFICATION_SERVICE_URL: ${NOTIFICATION_SERVICE_URL:http://notification-service:8085/api/v1/notify}
+NOTIFICATION_SERVICE_TOKEN: ${NOTIFICATION_SERVICE_TOKEN:}
+JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:}
+JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:}

@@ -1,0 +1,25 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: notification-service
+  mail:
+    host: ${SMTP_HOST:mailhog}
+    port: ${SMTP_PORT:1025}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: false
+          starttls:
+            enable: false
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,prometheus
+
+NOTIFY_TO_EMAIL: ${NOTIFY_TO_EMAIL:test@example.com}
+JWT_PUBLIC_KEY: ${JWT_PUBLIC_KEY:}
+JWT_JWK_SET_URI: ${JWT_JWK_SET_URI:}
